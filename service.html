@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - Urban Kutir</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; }
+        
+        /* Header and Logo */
+        header { 
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white; 
+            padding: 1rem 0; 
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .logo-container img {
+            max-width: 60px;
+            height: auto;
+            border-radius: 10px;
+        }
+        header h1 { font-size: 2rem; margin: 0.3rem 0; }
+        header p { font-size: 0.95rem; opacity: 0.9; }
+        
+        /* Navigation */
+        nav { 
+            background: #34495e; 
+            padding: 0.75rem; 
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            overflow-x: auto;
+        }
+        nav a { 
+            color: white; 
+            margin: 0 0.75rem; 
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: inline-block;
+            font-size: 0.95rem;
+        }
+        nav a:hover { color: #3498db; }
+        nav a.active { color: #3498db; border-bottom: 2px solid #3498db; }
+        
+        /* Main Container */
+        .container { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            padding: 1rem; 
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        .breadcrumb a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Hero Section */
+        .hero { 
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            padding: 3rem 1.5rem; 
+            text-align: center; 
+            margin: 1.5rem 0;
+            border-radius: 10px;
+            color: white;
+        }
+        .hero h1 { font-size: 2rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.1rem; opacity: 0.95; }
+        
+        /* Sections */
+        section { margin: 2rem 0; }
+        section h2 { 
+            font-size: 1.5rem; 
+            margin-bottom: 1.5rem; 
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 0.5rem;
+        }
+        
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .service-icon {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            font-size: 3rem;
+            padding: 2rem;
+            text-align: center;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .service-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .service-card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .service-card p {
+            color: #666;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+        
+        .service-features {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        
+        .service-features ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .service-features li {
+            padding: 0.5rem 0;
+            color: #555;
+            font-size: 0.95rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .service-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .service-price {
+            color: #3498db;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .service-btn {
+            background: #3498db;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+            width: 100%;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+        
+        .service-btn:hover {
+            background: #2980b9;
+        }
+        
+        /* Service Details Section */
+        .service-details {
+            background: #ecf0f1;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        
+        .service-details h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .service-details p {
+            margin-bottom: 0.75rem;
+            line-height: 1.8;
+        }
+        
+        /* Process Section */
+        .process-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .process-step {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: #3498db;
+            color: white;
+            border-radius: 50%;
+            line-height: 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .process-step h3 {
+            color: #2c3e50;
+            margin-bottom: 0.75rem;
+        }
+        
+        .process-step p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .cta-section h2 {
+            color: white;
+            border-bottom: 3px solid rgba(255,255,255,0.3);
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+        }
+        
+        .cta-btn {
+            display: inline-block;
+            background: white;
+            color: #2980b9;
+            padding: 0.75rem 2.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .cta-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .testimonial {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 4px solid #3498db;
+        }
+        
+        .testimonial-text {
+            color: #666;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .stars {
+            color: #f39c12;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Footer */
+        footer { 
+            background: #2c3e50; 
+            color: white; 
+            text-align: center; 
+            padding: 1.5rem; 
+            margin-top: 2rem;
+            font-size: 0.95rem;
+        }
+        footer p { margin: 0.5rem 0; }
+        
+        /* Social Media */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+        .social-links a:hover {
+            transform: scale(1.1);
+        }
+        .facebook { background: #1877F2; }
+        .instagram { background: #E4405F; }
+        .whatsapp { background: #25D366; }
+        .twitter { background: #1DA1F2; }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.5rem; }
+            header p { font-size: 0.85rem; }
+            
+            .logo-container img { max-width: 50px; }
+            
+            nav a { margin: 0.3rem 0.5rem; font-size: 0.9rem; }
+            
+            .hero { padding: 2rem 1rem; }
+            .hero h1 { font-size: 1.5rem; }
+            
+            section h2 { font-size: 1.3rem; }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .service-icon { font-size: 2.5rem; min-height: 120px; }
+            
+            .cta-section { padding: 2rem 1rem; }
+            .cta-section h2 { font-size: 1.3rem; }
+            
+            .process-container {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            header {
+                padding: 0.75rem 0;
+            }
+            header h1 { font-size: 1.3rem; }
+            header p { font-size: 0.8rem; }
+            
+            .logo-container { gap: 0.5rem; }
+            .logo-container img { max-width: 45px; }
+            
+            nav { padding: 0.5rem 0; }
+            nav a { margin: 0.2rem 0.3rem; font-size: 0.8rem; }
+            
+            .hero { padding: 1.5rem 0.75rem; }
+            .hero h1 { font-size: 1.3rem; }
+            .hero p { font-size: 0.95rem; }
+            
+            section h2 { font-size: 1.2rem; }
+            
+            .services-grid { gap: 1rem; }
+            
+            .service-content { padding: 1rem; }
+            .service-card h3 { font-size: 1.1rem; }
+            
+            .service-icon { padding: 1.5rem; font-size: 2rem; min-height: 100px; }
+            
+            .process-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .process-step { padding: 1rem; }
+            
+            .cta-section { padding: 1.5rem; }
+            .cta-section h2 { font-size: 1.2rem; }
+            .cta-section p { font-size: 0.95rem; }
+            
+            .testimonials { gap: 1rem; }
+            
+            footer { padding: 1rem; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img id="companyLogo" src="https://via.placeholder.com/60?text=Urban+Kutir" alt="Urban Kutir Logo">
+            <div>
+                <h1>Urban Kutir</h1>
+                <p>Interior & Furniture Design</p>
+            </div>
+        </div>
+    </header>
+    
+    <nav>
+        <a href="index.html">🏠 Home</a>
+        <a href="index.html#about">ℹ️ About</a>
+        <a href="services.html" class="active">🛠️ Services</a>
+        <a href="index.html#gallery">🖼️ Gallery</a>
+        <a href="index.html#contact">📞 Contact</a>
+    </nav>
+    
+    <div class="container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> / <span>Services</span>
+        </div>
+        
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Our Premium Services</h1>
+            <p>Comprehensive interior design and furniture solutions tailored to your needs</p>
+        </section>
+        
+        <!-- Services Grid -->
+        <section>
+            <h2>What We Offer</h2>
+            <div class="services-grid">
+                
+                <!-- Service 1: Interior Design -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Interior Design</h3>
+                        <p>Complete interior design solutions for your home or office space.</p>
+                        <div class="service-features">
+                            <ul>
+                                <li>Space planning & layout</li>
+                                <li>Color consultation</li>
+                                <li>3D visualization</li>
+                                <li>Material selection</li>
+                            </ul>
+                        </div>
+                        <div class="service-price">Starting from ₹50,000</div>
+                        <a href="index.html#contact" class="service-btn">Get Consultation</a>
+                    </div>
+                </div>
+                
+                <!-- Service 2: Furniture Selection -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-couch"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Furniture Selection</h3>
+                        <p>Curated furniture pieces that match your style and budget.</p>
+                        <div class="service-features">
+                            <ul>
+                                <li>Furniture sourcing</li>
+                                <li>Budget planning</li>
+                                <li>Quality assurance</li>
+                                <li>Installation support</li>
+                            </ul>
+                        </div>
+                        <div class="service-price">Custom pricing</div>
+                        <a href="index.html#contact" class="service-btn">Get Consultation</a>
+                    </div>
+                </div>
+                
+                <!-- Service 3: Space Planning -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-ruler-combined"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Space Planning</h3>
+                        <p>Optimize your space for functionality and aesthetic appeal.</p>
+                        <div class="service-features">
+                            <ul>
+                                <li>Layout optimization</li>
+                                <li>Traffic flow analysis</li>
+                                <li>Storage solutions</li>
+                                <li>Ergonomic design</li>
+                            </ul>
+                        </div>
+                        <div class="service-price">Starting from ₹25,000</div>
+                        <a href="index.html#contact" class="service-btn">Get Consultation</a>
+                    </div>
+                </div>
+                
+                <!-- Service 4: Color Consultation -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Color Consultation</h3>
+                        <p>Expert color advice to create the perfect atmosphere.</p>
+                        <div class="service-features">
+                            <ul>
+                                <li>Color psychology</li>
+                                <li>Scheme development</li>
+                                <li>Paint selection</li>
+                                <li>Accent planning</li>
+                            </ul>
+                        </div>
+                        <div class="service-price">Starting from ₹15,000</div>
+                        <a href="index.html#contact" class="service-btn">Get Consultation</a>
+                    </div>
+                </div>
+                
+                <!-- Service 5: Full Home Renovation -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hammer"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Full Home Renovation</h3>
+                        <p>Complete transformation of your entire home or office.</p>
+                        <div class="service-features">
+                            <ul>
+                                <li>Design & planning</li>
+                                <li>Project management</li>
+                                <li>Contractor coordination</li>
+                                <li>Quality oversight</li>
+                            </ul>
+                        </div>
+                        <div class="service-price">Custom quote</div>
+                        <a href="index.html#contact" class="service-btn">Get Consultation</a>
+                    </div>
+                </div>
+                
+                <!-- Service 6: Lighting Design -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Lighting Design</h3>
+                        <p>Professional lighting solutions to enhance ambiance.</p>
+                        <div class="service-features">
+                            <ul>
+                                <li>Ambient lighting</li>
+                                <li>Task lighting</li>
+                                <li>Accent lighting</li>
+                                <li>Smart lighting systems</li>
+                            </ul>
+                        </div>
+                        <div class="service-price">Starting from ₹20,000</div>
+                        <a href="index.html#contact" class="service-btn">Get Consultation</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Our Process -->
+        <section>
+            <h2>Our Process</h2>
+            <div class="process-container">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Consultation</h3>
+                    <p>Understand your vision, budget, and requirements</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Design</h3>
+                    <p>Create detailed designs and 3D visualizations</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Planning</h3>
+                    <p>Develop execution plan and timelines</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Execution</h3>
+                    <p>Implement design with quality oversight</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">5</div>
+                    <h3>Delivery</h3>
+                    <p>Final touches and handover of beautiful space</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Why Choose Us -->
+        <section class="service-details">
+            <h3>Why Choose Urban Kutir?</h3>
+            <p><strong>Expert Team:</strong> Our experienced designers understand modern trends and traditional aesthetics, creating timeless spaces that reflect your personality.</p>
+            <p><strong>Personalized Approach:</strong> Every project is unique. We listen to your needs and create customized solutions within your budget.</p>
+            <p><strong>Quality Assurance:</strong> We work with trusted suppliers and contractors to ensure the highest quality materials and craftsmanship.</p>
+            <p><strong>On-Time Delivery:</strong> We respect your time and ensure projects are completed on schedule without compromising quality.</p>
+            <p><strong>After-Sales Support:</strong> Our commitment doesn't end with delivery. We provide ongoing support and maintenance advice.</p>
+        </section>
+        
+        <!-- Testimonials -->
+        <section>
+            <h2>What Our Clients Say</h2>
+            <div class="testimonials">
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <div class="testimonial-text">"Urban Kutir transformed our home beautifully. The team was professional, creative, and attentive to our needs. Highly recommended!"</div>
+                    <div class="testimonial-author">- Priya & Rajesh Kumar</div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <div class="testimonial-text">"Excellent service and quality work. Our office space looks amazing. The team delivered on time and within budget!"</div>
+                    <div class="testimonial-author">- Vikram Singh</div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <div class="testimonial-text">"The color consultation and space planning from Urban Kutir was exactly what we needed. Very professional team!"</div>
+                    <div class="testimonial-author">- Anjali Sharma</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2>Ready to Transform Your Space?</h2>
+            <p>Get your free consultation today and let's create something beautiful together!</p>
+            <a href="index.html#contact" class="cta-btn">Contact Us Now</a>
+        </section>
+    </div>
+    
+    <footer>
+        <p>&copy; 2026 Urban Kutir. All rights reserved.</p>
+        <p>Design & Interior Solutions</p>
+        <div class="social-links">
+            <a href="https://www.facebook.com/urbankutir" target="_blank" class="facebook" title="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://www.instagram.com/urbankutir" target="_blank" class="instagram" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://wa.me/919876543210" target="_blank" class="whatsapp" title="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="https://www.twitter.com/urbankutir" target="_blank" class="twitter" title="Twitter">
+                <i class="fab fa-twitter"></i>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // Load saved logo from localStorage
+        window.addEventListener('load', function() {
+            const savedLogo = localStorage.getItem('companyLogo');
+            if (savedLogo) {
+                document.getElementById('companyLogo').src = savedLogo;
+            }
+        });
+    </script>
+</body>
+</html>
